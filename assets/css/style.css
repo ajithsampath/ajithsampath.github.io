@@ -240,3 +240,5 @@ p { margin: 0 0 1.1em; }
 
 .page-title { padding: clamp(3rem, 7vw, 4.5rem) 0 0; }
 .page-title p { color: var(--muted); max-width: 60ch; }
+.pub-status { font-size: 0.85rem; margin: 0; }
+.pub-status:empty { display: none; }

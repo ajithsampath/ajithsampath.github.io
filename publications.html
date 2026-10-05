@@ -30,13 +30,15 @@
 		<div class="container page-title">
 			<h1>Publications</h1>
 			<p>Peer-reviewed papers and conference proceedings. A full list with citation
-			details is also in my <a href="AjithResumeOfficial.pdf" target="_blank" rel="noopener">CV</a>.</p>
+			details is also in my <a href="AjithResumeOfficial.pdf" target="_blank" rel="noopener">CV</a>
+			and on <a href="https://orcid.org/0000-0002-0015-3870" target="_blank" rel="noopener">ORCID</a>.</p>
+			<p id="pub-status" class="pub-status" aria-live="polite"></p>
 		</div>
 
 		<section class="section">
 			<div class="container">
-				<ol class="pubs" reversed>
-					<li class="pub">
+				<ol id="pub-list" class="pubs">
+					<li class="pub" data-doi="10.3847/1538-4357/ae1b89">
 						<div class="pub-meta">
 							<span class="badge">2025</span>
 							<span class="badge first">First author</span>
@@ -57,7 +59,7 @@
 						</div>
 					</li>
 
-					<li class="pub">
+					<li class="pub" data-doi="10.23919/EuCAP60739.2024.10501639">
 						<div class="pub-meta">
 							<span class="badge">2024</span>
 							<span class="muted">Conference paper</span>
@@ -78,7 +80,7 @@
 						</div>
 					</li>
 
-					<li class="pub">
+					<li class="pub" data-doi="10.1117/12.2627856">
 						<div class="pub-meta">
 							<span class="badge">2022</span>
 							<span class="muted">Conference proceedings</span>
@@ -99,7 +101,7 @@
 						</div>
 					</li>
 
-					<li class="pub">
+					<li class="pub" data-doi="10.1117/1.JATIS.8.1.011019">
 						<div class="pub-meta">
 							<span class="badge">2022</span>
 							<span class="muted">Journal article</span>
@@ -129,10 +131,12 @@
 			<span>&copy; Ajith Sampath</span>
 			<nav aria-label="Footer">
 				<a href="https://github.com/ajithsampath" target="_blank" rel="noopener">GitHub</a>
+				<a href="https://orcid.org/0000-0002-0015-3870" target="_blank" rel="noopener">ORCID</a>
 				<a href="mailto:ajith.sampath@unige.ch">Email</a>
 				<a href="AjithResumeOfficial.pdf" target="_blank" rel="noopener">CV</a>
 			</nav>
 		</div>
 	</footer>
+	<script src="assets/js/orcid.js" defer></script>
 </body>
 </html>
