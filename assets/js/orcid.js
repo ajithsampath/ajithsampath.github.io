@@ -119,14 +119,54 @@ async function syncPublications() {
 	const status = document.querySelector("#pub-status");
 	if (!list) return;
 
+	// Build curated map keyed by DOI (lowercase).
+	// Also build a secondary map keyed by bare arXiv ID, because
+	// externalIds() strips 10.48550/arxiv.* DOIs into ids.arxiv (not ids.doi),
+	// so a plain DOI lookup would miss arXiv-only entries like the 2026 preprint.
 	const curated = new Map(
 		[...list.querySelectorAll(".pub[data-doi]")].map(li => [li.dataset.doi.toLowerCase(), li])
 	);
+	const curatedByArxiv = new Map();
+	for (const [doi, li] of curated) {
+		const m = doi.match(/^10\.48550\/arxiv\.(.+)$/i);
+		if (m) curatedByArxiv.set(m[1].toLowerCase(), li);
+	}
+
+	function lookupCurated(r) {
+		return (r.ids.doi && curated.get(r.ids.doi.toLowerCase()))
+			|| (r.ids.arxiv && curatedByArxiv.get(r.ids.arxiv.toLowerCase()))
+			|| null;
+	}
 
 	try {
 		const records = await fetchWorks();
-		list.replaceChildren(...records.map(r => curated.get(r.ids.doi?.toLowerCase()) ?? renderWork(r)));
-		status.textContent = `${records.length} works, synced from `;
+
+		// Map each ORCID record to its curated element (or a freshly rendered one).
+		// Track which curated keys were matched so we can append unmatched ones.
+		const matched = new Set();
+		const orcidItems = records.map(r => {
+			const el = lookupCurated(r);
+			if (el) {
+				matched.add(el.dataset.doi.toLowerCase());
+				return { year: r.year, el };
+			}
+			return { year: r.year, el: renderWork(r) };
+		});
+
+		// Any curated item not found in ORCID (e.g. a preprint not yet registered)
+		// must still appear — extract its year from the first .badge text.
+		for (const [doi, li] of curated) {
+			if (matched.has(doi)) continue;
+			const yearText = li.querySelector(".badge")?.textContent ?? "0";
+			orcidItems.push({ year: parseInt(yearText) || 0, el: li });
+		}
+
+		// Sort newest first (ORCID already did this for its own records, but we
+		// may have inserted extra curated items above).
+		orcidItems.sort((a, b) => b.year - a.year);
+
+		list.replaceChildren(...orcidItems.map(i => i.el));
+		status.textContent = `${orcidItems.length} works, synced from `;
 		status.append(link(`https://orcid.org/${ORCID_ID}`, "ORCID"), ".");
 	} catch (err) {
 		console.warn("ORCID sync failed; showing the static list.", err);
