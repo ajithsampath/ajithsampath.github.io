@@ -53,14 +53,20 @@
 		<section class="section">
 			<div class="container">
 				<div class="pub-controls">
-					<button class="btn-outline" id="filter-btn" aria-pressed="false" aria-label="Toggle first-author filter">
+					<label class="sort-select-wrap" for="filter-select">
 						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg>
-						<span class="filter-label">First author only</span>
-					</button>
-					<button class="btn-outline" id="sort-btn" aria-label="Toggle publication sort order">
+						<select class="sort-select" id="filter-select" aria-label="Author filter">
+							<option value="all" selected>All publications</option>
+							<option value="first">First author only</option>
+						</select>
+					</label>
+					<label class="sort-select-wrap" for="sort-select">
 						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h10M11 18h2"/></svg>
-						<span class="sort-label">Oldest first</span>
-					</button>
+						<select class="sort-select" id="sort-select" aria-label="Sort order">
+							<option value="newest" selected>Newest first</option>
+							<option value="oldest">Oldest first</option>
+						</select>
+					</label>
 				</div>
 				<ol id="pub-list" class="pubs">
 					<li class="pub" data-doi="10.48550/arXiv.2610.37596">
@@ -204,12 +210,12 @@
 	<script>
 	(function () {
 		var sortAsc = false;      // false = newest first (default)
-		var firstOnly = false;    // false = show all
-		var sortBtn   = document.getElementById('sort-btn');
-		var filterBtn = document.getElementById('filter-btn');
+		var firstOnly = false;
+		var sortSel   = document.getElementById('sort-select');
+		var filterSel = document.getElementById('filter-select');
 		var list      = document.getElementById('pub-list');
 		var observer;
-		var canonical = []; // newest-first order; always sort/filter from this, never from live DOM
+		var canonical = [];
 
 		function saveCanonical() {
 			canonical = Array.from(list.querySelectorAll('li'));
@@ -231,10 +237,8 @@
 			if (observer) observer.observe(list, { childList: true });
 		}
 
-		// Snapshot initial static order
 		saveCanonical();
 
-		// After ORCID sync re-renders, snapshot new order then re-apply
 		if (list && window.MutationObserver) {
 			observer = new MutationObserver(function () {
 				saveCanonical();
@@ -243,20 +247,16 @@
 			observer.observe(list, { childList: true });
 		}
 
-		if (sortBtn) {
-			sortBtn.addEventListener('click', function () {
-				sortAsc = !sortAsc;
-				sortBtn.querySelector('.sort-label').textContent = sortAsc ? 'Newest first' : 'Oldest first';
+		if (sortSel) {
+			sortSel.addEventListener('change', function () {
+				sortAsc = sortSel.value === 'oldest';
 				render();
 			});
 		}
 
-		if (filterBtn) {
-			filterBtn.addEventListener('click', function () {
-				firstOnly = !firstOnly;
-				filterBtn.setAttribute('aria-pressed', String(firstOnly));
-				filterBtn.classList.toggle('btn-outline-active', firstOnly);
-				filterBtn.querySelector('.filter-label').textContent = firstOnly ? 'All publications' : 'First author only';
+		if (filterSel) {
+			filterSel.addEventListener('change', function () {
+				firstOnly = filterSel.value === 'first';
 				render();
 			});
 		}

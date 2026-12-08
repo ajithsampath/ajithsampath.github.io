@@ -285,8 +285,8 @@ p { margin: 0 0 1.1em; }
 .pub-status { font-size: 0.85rem; margin: 0; }
 .pub-status:empty { display: none; }
 
-/* Publication sort control */
-.pub-controls { display: flex; justify-content: flex-end; margin-bottom: 1rem; }
+/* Publication controls */
+.pub-controls { display: flex; align-items: center; gap: 0.75rem; justify-content: flex-end; margin-bottom: 1rem; flex-wrap: wrap; }
 .btn-outline {
 	display: inline-flex; align-items: center; gap: 0.4rem;
 	padding: 0.35rem 0.9rem; border-radius: 999px;
@@ -298,6 +298,19 @@ p { margin: 0 0 1.1em; }
 .btn-outline:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
 .btn-outline svg { width: 1em; height: 1em; }
 .btn-outline-active { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.sort-select-wrap { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--muted); font-size: 0.875rem; }
+.sort-select-wrap svg { width: 1em; height: 1em; flex-shrink: 0; }
+.sort-select {
+	appearance: none; -webkit-appearance: none;
+	padding: 0.35rem 2rem 0.35rem 0.75rem; border-radius: 999px;
+	border: 1px solid var(--border); background: transparent;
+	color: var(--fg); font-size: 0.875rem; font-weight: 500; font-family: inherit;
+	cursor: pointer;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+	background-repeat: no-repeat; background-position: right 0.5rem center; background-size: 1em;
+	transition: border-color 0.15s, color 0.15s;
+}
+.sort-select:hover, .sort-select:focus { border-color: var(--accent); outline: none; }
 
 /* Talks & Teaching page */
 .talks { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.9rem; }
