@@ -79,39 +79,10 @@ async function fetchWorks() {
 	return mergeDuplicates(works.map(toRecord));
 }
 
-function el(tag, attrs = {}, ...children) {
-	const node = document.createElement(tag);
-	for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
-	node.append(...children);
-	return node;
-}
-
 function link(href, text) {
-	return el("a", { href, target: "_blank", rel: "noopener" }, text);
-}
-
-function renderWork(r) {
-	const meta = el("div", { class: "pub-meta" }, el("span", { class: "badge" }, String(r.year || "")));
-	if (OWNER.test(r.authors[0] ?? "")) meta.append(el("span", { class: "badge first" }, "First author"));
-	meta.append(el("span", { class: "muted" }, TYPE_LABELS[r.type] ?? "Publication"));
-
-	const li = el("li", { class: "pub" }, meta, el("h3", {}, r.title));
-	if (r.venue) li.append(el("p", { class: "venue" }, r.venue));
-
-	if (r.authors.length) {
-		const p = el("p");
-		r.authors.forEach((name, i) => {
-			p.append(OWNER.test(name) ? el("mark", {}, name) : name, i < r.authors.length - 1 ? ", " : ".");
-		});
-		li.append(el("details", {}, el("summary", {}, "Authors"), p));
-	}
-
-	const links = el("div", { class: "pub-links" });
-	if (r.ids.doi) links.append(link(`https://doi.org/${r.ids.doi}`, "DOI"));
-	if (r.ids.arxiv) links.append(link(`https://arxiv.org/abs/${r.ids.arxiv}`, `arXiv:${r.ids.arxiv}`));
-	if (r.ids.bibcode) links.append(link(`https://ui.adsabs.harvard.edu/abs/${encodeURIComponent(r.ids.bibcode)}`, "ADS"));
-	if (links.children.length) li.append(links);
-	return li;
+	const a = document.createElement("a");
+	a.href = href; a.target = "_blank"; a.rel = "noopener"; a.textContent = text;
+	return a;
 }
 
 async function syncPublications() {
@@ -120,12 +91,11 @@ async function syncPublications() {
 	if (!list) return;
 
 	// Build curated map keyed by DOI (lowercase).
-	// Also build a secondary map keyed by bare arXiv ID, because
-	// externalIds() strips 10.48550/arxiv.* DOIs into ids.arxiv (not ids.doi),
-	// so a plain DOI lookup would miss arXiv-only entries like the 2026 preprint.
 	const curated = new Map(
 		[...list.querySelectorAll(".pub[data-doi]")].map(li => [li.dataset.doi.toLowerCase(), li])
 	);
+	// Secondary map keyed by bare arXiv ID, because externalIds() strips
+	// 10.48550/arxiv.* DOIs into ids.arxiv (not ids.doi).
 	const curatedByArxiv = new Map();
 	for (const [doi, li] of curated) {
 		const m = doi.match(/^10\.48550\/arxiv\.(.+)$/i);
@@ -141,32 +111,24 @@ async function syncPublications() {
 	try {
 		const records = await fetchWorks();
 
-		// Map each ORCID record to its curated element (or a freshly rendered one).
-		// Track which curated keys were matched so we can append unmatched ones.
-		const matched = new Set();
-		const orcidItems = records.map(r => {
-			const el = lookupCurated(r);
-			if (el) {
-				matched.add(el.dataset.doi.toLowerCase());
-				return { year: r.year, el };
+		// Enrich-only mode: the static HTML list is authoritative.
+		// No items are added or removed — ORCID only contributes ADS/bibcode
+		// links to entries that are already curated in the HTML.
+		// This prevents ORCID-only entries (community papers, duplicates, etc.)
+		// from appearing on the publications page.
+		for (const r of records) {
+			const li = lookupCurated(r);
+			if (!li) continue;
+			const linksDiv = li.querySelector(".pub-links");
+			if (linksDiv && r.ids.bibcode && !li.querySelector('[href*="adsabs"]')) {
+				linksDiv.append(link(
+					`https://ui.adsabs.harvard.edu/abs/${encodeURIComponent(r.ids.bibcode)}`,
+					"ADS"
+				));
 			}
-			return { year: r.year, el: renderWork(r) };
-		});
-
-		// Any curated item not found in ORCID (e.g. a preprint not yet registered)
-		// must still appear — extract its year from the first .badge text.
-		for (const [doi, li] of curated) {
-			if (matched.has(doi)) continue;
-			const yearText = li.querySelector(".badge")?.textContent ?? "0";
-			orcidItems.push({ year: parseInt(yearText) || 0, el: li });
 		}
 
-		// Sort newest first (ORCID already did this for its own records, but we
-		// may have inserted extra curated items above).
-		orcidItems.sort((a, b) => b.year - a.year);
-
-		list.replaceChildren(...orcidItems.map(i => i.el));
-		status.textContent = `${orcidItems.length} works, synced from `;
+		status.textContent = `${curated.size} works · `;
 		status.append(link(`https://orcid.org/${ORCID_ID}`, "ORCID"), ".");
 	} catch (err) {
 		console.warn("ORCID sync failed; showing the static list.", err);
