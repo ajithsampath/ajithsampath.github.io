@@ -182,25 +182,28 @@
 	<script>
 	(function () {
 		var sortAsc = false; // false = newest first (default)
-		var sorting = false;
 		var btn = document.getElementById('sort-btn');
 		var list = document.getElementById('pub-list');
+		var observer;
 
 		function applySort() {
 			if (!list) return;
-			sorting = true;
+			// Disconnect before touching the DOM to prevent observer re-entry
+			if (observer) observer.disconnect();
 			var items = Array.from(list.querySelectorAll('li'));
 			if (sortAsc) items.reverse();
 			while (list.firstChild) list.removeChild(list.firstChild);
 			items.forEach(function (el) { list.appendChild(el); });
-			sorting = false;
+			// Reconnect to watch for future ORCID syncs
+			if (observer) observer.observe(list, { childList: true });
 		}
 
 		// Re-apply sort if ORCID sync re-renders the list
 		if (list && window.MutationObserver) {
-			new MutationObserver(function () {
-				if (!sorting && sortAsc) applySort();
-			}).observe(list, { childList: true });
+			observer = new MutationObserver(function () {
+				if (sortAsc) applySort();
+			});
+			observer.observe(list, { childList: true });
 		}
 
 		if (btn) {
