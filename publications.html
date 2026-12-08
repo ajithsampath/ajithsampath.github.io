@@ -39,6 +39,10 @@
 		<section class="section">
 			<div class="container">
 				<div class="pub-controls">
+					<button class="btn-outline" id="filter-btn" aria-pressed="false" aria-label="Toggle first-author filter">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg>
+						<span class="filter-label">First author only</span>
+					</button>
 					<button class="btn-outline" id="sort-btn" aria-label="Toggle publication sort order">
 						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h10M11 18h2"/></svg>
 						<span class="sort-label">Oldest first</span>
@@ -181,36 +185,61 @@
 	<script src="assets/js/orcid.js" defer></script>
 	<script>
 	(function () {
-		var sortAsc = false; // false = newest first (default)
-		var btn = document.getElementById('sort-btn');
-		var list = document.getElementById('pub-list');
+		var sortAsc = false;      // false = newest first (default)
+		var firstOnly = false;    // false = show all
+		var sortBtn   = document.getElementById('sort-btn');
+		var filterBtn = document.getElementById('filter-btn');
+		var list      = document.getElementById('pub-list');
 		var observer;
+		var canonical = []; // newest-first order; always sort/filter from this, never from live DOM
 
-		function applySort() {
-			if (!list) return;
-			// Disconnect before touching the DOM to prevent observer re-entry
+		function saveCanonical() {
+			canonical = Array.from(list.querySelectorAll('li'));
+		}
+
+		function render() {
+			if (!list || !canonical.length) return;
 			if (observer) observer.disconnect();
-			var items = Array.from(list.querySelectorAll('li'));
-			if (sortAsc) items.reverse();
+
+			var items = sortAsc ? canonical.slice().reverse() : canonical.slice();
+
+			items.forEach(function (el) {
+				el.style.display = (firstOnly && !el.querySelector('.badge.first')) ? 'none' : '';
+			});
+
 			while (list.firstChild) list.removeChild(list.firstChild);
 			items.forEach(function (el) { list.appendChild(el); });
-			// Reconnect to watch for future ORCID syncs
+
 			if (observer) observer.observe(list, { childList: true });
 		}
 
-		// Re-apply sort if ORCID sync re-renders the list
+		// Snapshot initial static order
+		saveCanonical();
+
+		// After ORCID sync re-renders, snapshot new order then re-apply
 		if (list && window.MutationObserver) {
 			observer = new MutationObserver(function () {
-				if (sortAsc) applySort();
+				saveCanonical();
+				render();
 			});
 			observer.observe(list, { childList: true });
 		}
 
-		if (btn) {
-			btn.addEventListener('click', function () {
+		if (sortBtn) {
+			sortBtn.addEventListener('click', function () {
 				sortAsc = !sortAsc;
-				btn.querySelector('.sort-label').textContent = sortAsc ? 'Newest first' : 'Oldest first';
-				applySort();
+				sortBtn.querySelector('.sort-label').textContent = sortAsc ? 'Newest first' : 'Oldest first';
+				render();
+			});
+		}
+
+		if (filterBtn) {
+			filterBtn.addEventListener('click', function () {
+				firstOnly = !firstOnly;
+				filterBtn.setAttribute('aria-pressed', String(firstOnly));
+				filterBtn.classList.toggle('btn-outline-active', firstOnly);
+				filterBtn.querySelector('.filter-label').textContent = firstOnly ? 'All publications' : 'First author only';
+				render();
 			});
 		}
 	})();

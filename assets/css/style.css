@@ -255,6 +255,7 @@ p { margin: 0 0 1.1em; }
 }
 .btn-outline:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
 .btn-outline svg { width: 1em; height: 1em; }
+.btn-outline-active { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
 
 /* Talks & Teaching page */
 .talks { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.9rem; }
