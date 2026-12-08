@@ -242,3 +242,57 @@ p { margin: 0 0 1.1em; }
 .page-title p { color: var(--muted); max-width: 60ch; }
 .pub-status { font-size: 0.85rem; margin: 0; }
 .pub-status:empty { display: none; }
+
+/* Publication sort control */
+.pub-controls { display: flex; justify-content: flex-end; margin-bottom: 1rem; }
+.btn-outline {
+	display: inline-flex; align-items: center; gap: 0.4rem;
+	padding: 0.35rem 0.9rem; border-radius: 999px;
+	font-weight: 500; font-size: 0.875rem;
+	border: 1px solid var(--border); background: transparent;
+	color: var(--muted); cursor: pointer; font-family: inherit;
+	transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.btn-outline svg { width: 1em; height: 1em; }
+
+/* Talks & Teaching page */
+.talks { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.9rem; }
+.talk {
+	background: var(--surface); border: 1px solid var(--border);
+	border-radius: var(--radius); padding: 1.1rem 1.4rem;
+	box-shadow: var(--shadow);
+}
+.talk h3 { font-size: 1.1rem; margin-bottom: 0.3em; }
+.talk .venue { color: var(--muted); font-size: 0.9rem; margin: 0; }
+.talk-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.6rem; }
+.talk-links a {
+	font-size: 0.82rem; font-weight: 600; text-decoration: none;
+	padding: 0.25rem 0.65rem; border: 1px solid var(--border);
+	border-radius: 999px; color: var(--accent);
+	transition: border-color 0.15s, background 0.15s;
+}
+.talk-links a:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+/* Invited badge (amber) */
+.badge.invited { background: #fef3c7; color: #92400e; }
+@media (prefers-color-scheme: dark) {
+	.badge.invited { background: #3b2800; color: #fbbf24; }
+}
+
+/* Award badge (gold) */
+.badge.award { background: #fffbeb; color: #78350f; }
+@media (prefers-color-scheme: dark) {
+	.badge.award { background: #2d1f00; color: #fcd34d; }
+}
+
+/* Teaching / supervision entries */
+.role-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.9rem; }
+.role {
+	background: var(--surface); border: 1px solid var(--border);
+	border-radius: var(--radius); padding: 1.2rem 1.4rem;
+	box-shadow: var(--shadow);
+}
+.role h3 { font-size: 1.05rem; margin-bottom: 0.25em; }
+.role .venue { color: var(--muted); font-size: 0.9rem; margin: 0 0 0.5em; }
+.role p { font-size: 0.95rem; margin: 0; color: var(--muted); }

@@ -21,6 +21,7 @@
 				<a href="index.html">Home</a>
 				<a href="about.html">About</a>
 				<a href="publications.html" aria-current="page">Publications</a>
+				<a href="talks.html">Talks &amp; Teaching</a>
 				<a href="AjithResumeOfficial.pdf" target="_blank" rel="noopener">CV</a>
 			</nav>
 		</div>
@@ -37,6 +38,12 @@
 
 		<section class="section">
 			<div class="container">
+				<div class="pub-controls">
+					<button class="btn-outline" id="sort-btn" aria-label="Toggle publication sort order">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h10M11 18h2"/></svg>
+						<span class="sort-label">Oldest first</span>
+					</button>
+				</div>
 				<ol id="pub-list" class="pubs">
 					<li class="pub" data-doi="10.48550/arXiv.2610.37596">
 						<div class="pub-meta">
@@ -98,6 +105,22 @@
 						</div>
 					</li>
 
+					<li class="pub" data-doi="10.1109/ICEAA49419.2022.9899905">
+						<div class="pub-meta">
+							<span class="badge">2022</span>
+							<span class="muted">Conference paper</span>
+						</div>
+						<h3>Full-wave Analysis of Mutual Coupling in the HIRAX Radio Telescope</h3>
+						<p class="venue">International Conference on Electromagnetics in Advanced Applications (ICEAA) · Cape Town, South Africa</p>
+						<details>
+							<summary>Authors</summary>
+							<p>Quentin Gueuning, Devin Crichton, <mark>Ajith Sampath</mark>, A. K. Brown, Eloy de Lera Acedo, Kavilan Moodley.</p>
+						</details>
+						<div class="pub-links">
+							<a href="https://doi.org/10.1109/ICEAA49419.2022.9899905" target="_blank" rel="noopener">DOI</a>
+						</div>
+					</li>
+
 					<li class="pub" data-doi="10.1117/12.2627856">
 						<div class="pub-meta">
 							<span class="badge">2022</span>
@@ -156,5 +179,38 @@
 		</div>
 	</footer>
 	<script src="assets/js/orcid.js" defer></script>
+	<script>
+	(function () {
+		var sortAsc = false; // false = newest first (default)
+		var sorting = false;
+		var btn = document.getElementById('sort-btn');
+		var list = document.getElementById('pub-list');
+
+		function applySort() {
+			if (!list) return;
+			sorting = true;
+			var items = Array.from(list.querySelectorAll('li'));
+			if (sortAsc) items.reverse();
+			while (list.firstChild) list.removeChild(list.firstChild);
+			items.forEach(function (el) { list.appendChild(el); });
+			sorting = false;
+		}
+
+		// Re-apply sort if ORCID sync re-renders the list
+		if (list && window.MutationObserver) {
+			new MutationObserver(function () {
+				if (!sorting && sortAsc) applySort();
+			}).observe(list, { childList: true });
+		}
+
+		if (btn) {
+			btn.addEventListener('click', function () {
+				sortAsc = !sortAsc;
+				btn.querySelector('.sort-label').textContent = sortAsc ? 'Newest first' : 'Oldest first';
+				applySort();
+			});
+		}
+	})();
+	</script>
 </body>
 </html>
