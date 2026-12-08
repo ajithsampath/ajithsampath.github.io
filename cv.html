@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>CV — Ajith Sampath</title>
+	<meta name="description" content="Curriculum vitae of Ajith Sampath — available as a short one-page summary or a full academic CV." />
+	<meta name="theme-color" content="#0e0d14" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" />
+	<link rel="stylesheet" href="assets/css/style.css" />
+	<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+	<style>
+		.cv-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+			gap: 1.5rem;
+			margin-top: 2rem;
+		}
+		.cv-card {
+			background: var(--surface);
+			border: 1px solid var(--border);
+			border-radius: var(--radius);
+			padding: 2rem 2rem 1.75rem;
+			box-shadow: var(--shadow);
+			display: flex;
+			flex-direction: column;
+			gap: 1rem;
+			transition: border-color 0.2s, transform 0.2s;
+		}
+		.cv-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+		.cv-card-icon {
+			width: 48px; height: 48px;
+			border-radius: 12px;
+			background: var(--accent-soft);
+			color: var(--accent);
+			display: grid; place-items: center;
+		}
+		.cv-card-icon svg { width: 24px; height: 24px; }
+		.cv-card h2 { font-size: 1.35rem; margin: 0; }
+		.cv-card p { color: var(--muted); font-size: 0.95rem; margin: 0; flex: 1; }
+		.cv-card-meta { font-size: 0.82rem; color: var(--muted); display: flex; gap: 1rem; flex-wrap: wrap; }
+		.cv-card-meta span { display: flex; align-items: center; gap: 0.3rem; }
+		.cv-download {
+			display: inline-flex; align-items: center; gap: 0.5rem;
+			padding: 0.6rem 1.2rem; border-radius: 999px;
+			background: var(--accent); color: #fff;
+			font-weight: 600; font-size: 0.9rem;
+			text-decoration: none; border: none; cursor: pointer;
+			transition: opacity 0.15s, transform 0.15s;
+			align-self: flex-start;
+		}
+		.cv-download:hover { opacity: 0.88; transform: translateY(-1px); }
+		.cv-download svg { width: 1em; height: 1em; }
+	</style>
+</head>
+<body>
+	<a class="skip-link" href="#main">Skip to content</a>
+
+	<header class="site-header">
+		<div class="container">
+			<a href="index.html" class="brand">Ajith Sampath</a>
+			<nav class="nav" aria-label="Main">
+				<a href="index.html">Home</a>
+				<a href="about.html">About</a>
+				<a href="publications.html">Publications</a>
+				<a href="talks.html">Talks</a>
+				<a href="teaching.html">Teaching</a>
+				<a href="cv.html" aria-current="page">CV</a>
+			</nav>
+			<button class="theme-toggle" id="theme-btn" aria-label="Toggle theme">
+				<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+				<svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+			</button>
+		</div>
+	</header>
+
+	<main id="main">
+		<div class="container page-title">
+			<h1>Curriculum Vitae</h1>
+			<p>Choose the version that suits your needs. Both are kept in sync with my latest work.</p>
+		</div>
+
+		<section class="section">
+			<div class="container">
+				<div class="cv-grid">
+
+					<!-- Short CV -->
+					<div class="cv-card">
+						<div class="cv-card-icon">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg>
+						</div>
+						<h2>Short CV</h2>
+						<p>A concise two-page summary covering my current position, education, key publications, selected talks, and referees. Ideal for quick review or job applications.</p>
+						<div class="cv-card-meta">
+							<span>
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+								2 pages
+							</span>
+							<span>
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+								Updated Dec 2026
+							</span>
+						</div>
+						<a class="cv-download" href="AjithResumeShort.pdf" target="_blank" rel="noopener">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>
+							Download Short CV
+						</a>
+					</div>
+
+					<!-- Full CV -->
+					<div class="cv-card">
+						<div class="cv-card-icon">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 11h6M9 15h6M9 19h4"/></svg>
+						</div>
+						<h2>Full CV</h2>
+						<p>The complete academic curriculum vitae including all publications, conference proceedings, talks, technical skills, certifications, teaching and community engagement.</p>
+						<div class="cv-card-meta">
+							<span>
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+								4 pages
+							</span>
+							<span>
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+								Updated Dec 2026
+							</span>
+						</div>
+						<a class="cv-download" href="AjithResumeOfficial.pdf" target="_blank" rel="noopener">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>
+							Download Full CV
+						</a>
+					</div>
+
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<div class="container">
+			<span>&copy; Ajith Sampath</span>
+			<nav aria-label="Footer">
+				<a href="https://github.com/ajithsampath" target="_blank" rel="noopener">GitHub</a>
+				<a href="https://orcid.org/0000-0002-0015-3870" target="_blank" rel="noopener">ORCID</a>
+				<a href="mailto:ajith.sampath@unige.ch">Email</a>
+				<a href="cv.html">CV</a>
+			</nav>
+		</div>
+	</footer>
+	<script src="assets/js/theme.js"></script>
+</body>
+</html>
