@@ -15,8 +15,9 @@
 	color-scheme: light;
 }
 
+/* Dark vars — shared by media query and manual toggle */
 @media (prefers-color-scheme: dark) {
-	:root {
+	:root:not([data-theme="light"]) {
 		--bg: #0e0d14;
 		--surface: #16151f;
 		--surface-2: #1d1c28;
@@ -28,6 +29,19 @@
 		--shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.35);
 		color-scheme: dark;
 	}
+}
+/* User-forced dark (overrides system light) */
+:root[data-theme="dark"] {
+	--bg: #0e0d14;
+	--surface: #16151f;
+	--surface-2: #1d1c28;
+	--text: #ecebf2;
+	--muted: #a3a1b0;
+	--border: #2a2937;
+	--accent: #a99cff;
+	--accent-soft: #252140;
+	--shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.35);
+	color-scheme: dark;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -91,6 +105,34 @@ p { margin: 0 0 1.1em; }
 }
 .nav a:hover { color: var(--text); background: var(--surface-2); }
 .nav a[aria-current="page"] { color: var(--accent); background: var(--accent-soft); }
+
+/* Theme toggle button */
+.theme-toggle {
+	display: grid;
+	place-items: center;
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	border: 1px solid var(--border);
+	background: transparent;
+	color: var(--muted);
+	cursor: pointer;
+	flex-shrink: 0;
+	padding: 0;
+	transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.theme-toggle:hover { color: var(--text); background: var(--surface-2); border-color: var(--accent); }
+.theme-toggle svg { width: 1rem; height: 1rem; pointer-events: none; display: block; }
+
+/* Show moon in light mode, sun in dark mode */
+.icon-sun  { display: none; }
+.icon-moon { display: block; }
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) .icon-sun  { display: block; }
+	:root:not([data-theme="light"]) .icon-moon { display: none; }
+}
+:root[data-theme="dark"] .icon-sun  { display: block; }
+:root[data-theme="dark"] .icon-moon { display: none; }
 
 /* Hero */
 .hero {
